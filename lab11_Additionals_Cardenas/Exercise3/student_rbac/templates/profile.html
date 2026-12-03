@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Edit profile</h2>
+
+  <div class="profile-current">
+    {% if user.image_filename %}
+      <img class="avatar" src="{{ url_for('static', filename='uploads/' + user.image_filename) }}" alt="Current profile picture">
+    {% else %}
+      <div class="avatar placeholder">{{ user.shown_name[0]|upper }}</div>
+    {% endif %}
+    <span class="muted">Current picture</span>
+  </div>
+
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="display_name">Display name</label>
+    <input type="text" id="display_name" name="display_name" value="{{ form_name }}"
+           minlength="2" maxlength="50" required>
+
+    <label for="profile_picture">Profile picture (.jpg, .jpeg or .png, max 2 MB)</label>
+    <input type="file" id="profile_picture" name="profile_picture"
+           accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+    <p class="muted">Leave empty to keep your current picture.</p>
+
+    <button type="submit">Save profile</button>
+    <a href="{{ url_for('dashboard') }}" class="muted" style="margin-left:12px">Cancel</a>
+  </form>
+</div>
+{% endblock %}
